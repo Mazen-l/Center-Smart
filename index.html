@@ -1,0 +1,1548 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="سنتر سمارت ابن خلدون — مراجعات الحسم 2026 — المنصورة" />
+  <title>Smart Ibn Khaldoun Educational Center</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Tajawal:wght@400;500;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --black:#0D0D0D;
+      --dark:#1A1A1A;
+      --gold:#F5C518;
+      --off:#F9F9F9;
+      --muted:#888888;
+      --red:#D72638;
+      --ring: rgba(245,197,24,.35);
+      --shadow: 0 18px 50px rgba(0,0,0,.55);
+      --radius:18px;
+      --radius-sm:12px;
+      --max:1100px;
+    }
+
+    *{box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{
+      margin:0;
+      font-family:'Tajawal', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 800px at 85% 0%, rgba(245,197,24,.08), transparent 60%),
+                  radial-gradient(900px 500px at 10% 20%, rgba(214,38,56,.08), transparent 55%),
+                  var(--black);
+      color:var(--off);
+      overflow-x:hidden;
+    }
+
+    a{color:inherit; text-decoration:none;}
+
+    .container{max-width:var(--max); margin:0 auto; padding:0 18px;}
+
+    /* Reveal animations */
+    .reveal{
+      opacity:0;
+      transform: translateY(22px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.is-visible{
+      opacity:1;
+      transform: translateY(0);
+    }
+
+    /* Navbar */
+    header{
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
+    .nav-wrap{
+      background: rgba(13,13,13,.55);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(245,197,24,.12);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .brand-badge{
+      width:50px; height:50px;
+      border-radius:50%;
+      overflow:hidden;
+      border:2px solid rgba(245,197,24,.55);
+      box-shadow: 0 0 0 6px rgba(245,197,24,.08);
+      flex:0 0 auto;
+      background:#000;
+    }
+    .brand-badge img{width:100%; height:100%; object-fit:cover; display:block;}
+
+    .brand-text{
+      line-height:1.1;
+      text-align:right;
+    }
+    .brand-text .top{
+      font-family:'Cairo', sans-serif;
+      font-weight:900;
+      letter-spacing:.2px;
+      font-size:15px;
+    }
+    .brand-text .sub{
+      color:var(--muted);
+      font-size:12px;
+      margin-top:3px;
+    }
+
+    nav .links{
+      display:flex;
+      align-items:center;
+      gap:18px;
+    }
+
+    .nav-link{
+      color:rgba(249,249,249,.92);
+      font-weight:700;
+      font-size:14px;
+      padding:10px 6px;
+      border-radius:10px;
+      transition: color .2s ease, background .2s ease;
+    }
+    .nav-link:hover{
+      color:var(--gold);
+      background: rgba(245,197,24,.08);
+    }
+
+    .cta{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:11px 16px;
+      border-radius:12px;
+      background: var(--gold);
+      color:#111;
+      font-weight:900;
+      border:1px solid rgba(245,197,24,.4);
+      box-shadow: 0 12px 30px rgba(245,197,24,.18);
+      transition: transform .2s ease, box-shadow .2s ease;
+      white-space:nowrap;
+    }
+    .cta:hover{transform: translateY(-1px); box-shadow: 0 18px 45px rgba(245,197,24,.22);}
+
+    .hamburger{
+      display:none;
+      width:44px; height:44px;
+      border-radius:12px;
+      border:1px solid rgba(245,197,24,.18);
+      background: rgba(26,26,26,.6);
+      color: var(--off);
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      transition: transform .2s ease;
+    }
+    .hamburger:active{transform: scale(.98);}
+    .hamburger svg{width:22px; height:22px;}
+
+    .mobile-panel{
+      display:none;
+      padding:0 0 16px;
+    }
+    .mobile-panel.open{display:block;}
+    .mobile-links{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      margin-top:10px;
+    }
+    .mobile-links .nav-link{font-size:15px; padding:12px 10px; background: rgba(26,26,26,.55); border:1px solid rgba(245,197,24,.12);}
+    .mobile-links .cta{width:100%;}
+
+    /* Hero */
+    .hero{
+      position:relative;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      padding:62px 0 52px;
+      overflow:hidden;
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:-200px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(245,197,24,.18), transparent 35%),
+        radial-gradient(circle at 80% 30%, rgba(214,38,56,.12), transparent 38%),
+        radial-gradient(circle at 60% 85%, rgba(245,197,24,.10), transparent 40%);
+      filter: blur(2px);
+      opacity:.9;
+      animation: heroPulse 10s ease-in-out infinite;
+      pointer-events:none;
+    }
+    @keyframes heroPulse{
+      0%,100%{transform: translate3d(0,0,0) scale(1); opacity:.85;}
+      50%{transform: translate3d(0,-12px,0) scale(1.03); opacity:1;}
+    }
+
+    .hero .grid{
+      position:absolute;
+      inset:0;
+      background-image:
+        linear-gradient(rgba(245,197,24,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245,197,24,.07) 1px, transparent 1px);
+      background-size: 90px 90px;
+      mask-image: radial-gradient(circle at 60% 20%, rgba(0,0,0,1), rgba(0,0,0,0));
+      pointer-events:none;
+      opacity:.35;
+    }
+
+    .particles{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      opacity:.8;
+    }
+    .dot{
+      position:absolute;
+      width:6px; height:6px;
+      border-radius:50%;
+      background: rgba(245,197,24,.85);
+      box-shadow: 0 0 18px rgba(245,197,24,.35);
+      animation: floatDot 6s ease-in-out infinite;
+    }
+    @keyframes floatDot{
+      0%,100%{transform: translateY(0) translateX(0); opacity:.8;}
+      50%{transform: translateY(-18px) translateX(10px); opacity:1;}
+    }
+
+    .hero-content{
+      position:relative;
+      width:100%;
+    }
+
+    .hero-inner{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      gap:18px;
+    }
+
+    .hero-badge{
+      width:120px;
+      height:120px;
+      border-radius:50%;
+      overflow:hidden;
+      border:2px solid rgba(245,197,24,.55);
+      box-shadow: 0 0 0 10px rgba(245,197,24,.08), 0 0 50px rgba(245,197,24,.22);
+      background:#000;
+      transform: translateZ(0);
+      animation: badgeBreath 4s ease-in-out infinite;
+    }
+    @keyframes badgeBreath{
+      0%,100%{box-shadow: 0 0 0 10px rgba(245,197,24,.08), 0 0 50px rgba(245,197,24,.22);}
+      50%{box-shadow: 0 0 0 14px rgba(245,197,24,.10), 0 0 65px rgba(245,197,24,.28);}
+    }
+    .hero-badge img{width:100%; height:100%; object-fit:cover; display:block;}
+
+    .hero-tagline{
+      font-family:'Montserrat', sans-serif;
+      letter-spacing:.5px;
+      font-weight:800;
+      color:rgba(245,197,24,.95);
+      font-size:15px;
+      text-transform:none;
+    }
+
+    .hero-title{
+      font-family:'Cairo', sans-serif;
+      font-weight:900;
+      font-size:44px;
+      line-height:1.05;
+      margin:0;
+    }
+    .hero-title .small{
+      display:block;
+      font-weight:700;
+      color:rgba(249,249,249,.90);
+      font-size:22px;
+      margin-bottom:10px;
+    }
+
+    .hero-sub{
+      color: rgba(249,249,249,.9);
+      font-size:18px;
+      margin:0;
+      max-width:860px;
+    }
+    .hero-sub strong{color:var(--gold); font-weight:900;}
+
+    .hero-actions{
+      margin-top:10px;
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:13px 18px;
+      border-radius:14px;
+      font-weight:900;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+      cursor:pointer;
+      user-select:none;
+    }
+    .btn-primary{
+      background: var(--gold);
+      color:#111;
+      border:1px solid rgba(245,197,24,.45);
+      box-shadow: 0 18px 50px rgba(245,197,24,.18);
+    }
+    .btn-primary:hover{transform: translateY(-1px); box-shadow: 0 22px 65px rgba(245,197,24,.24);}
+
+    .btn-secondary{
+      background: transparent;
+      color: #fff;
+      border:1px solid rgba(245,197,24,.55);
+    }
+    .btn-secondary:hover{transform: translateY(-1px); background: rgba(245,197,24,.08);}
+
+    .arrow-down{
+      position:absolute;
+      left:50%;
+      bottom:20px;
+      transform: translateX(-50%);
+      width:44px; height:44px;
+      border-radius:50%;
+      border:1px solid rgba(245,197,24,.2);
+      background: rgba(26,26,26,.55);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      box-shadow: 0 10px 30px rgba(0,0,0,.4);
+      animation: arrowBop 1.6s ease-in-out infinite;
+    }
+    @keyframes arrowBop{0%,100%{transform: translateX(-50%) translateY(0);}50%{transform: translateX(-50%) translateY(-7px);}}
+    .arrow-down svg{width:22px; height:22px; color:var(--gold);} 
+
+    /* Sections */
+    section{padding:70px 0;}
+    .section-title{
+      font-family:'Cairo', sans-serif;
+      font-weight:900;
+      font-size:30px;
+      margin:0;
+      text-align:center;
+    }
+    .section-sub{
+      color:var(--muted);
+      margin:12px auto 0;
+      text-align:center;
+      max-width:860px;
+      line-height:1.9;
+      font-size:16px;
+    }
+
+    /* Stats */
+    .stats{
+      padding:0;
+    }
+    .stats-strip{
+      background: var(--dark);
+      border-top:1px solid rgba(245,197,24,.14);
+      border-bottom:1px solid rgba(245,197,24,.14);
+    }
+    .stats-grid{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:0;
+    }
+    .stat{
+      padding:26px 18px;
+      text-align:center;
+      position:relative;
+    }
+    .stat:not(:last-child)::after{
+      content:"";
+      position:absolute;
+      left:0; top:25px; bottom:25px;
+      width:1px;
+      background: rgba(245,197,24,.35);
+    }
+    .stat .label{color: rgba(249,249,249,.92); font-weight:800; font-size:15px;}
+    .stat .value{margin-top:10px; font-family:'Montserrat', sans-serif; font-weight:800; color:var(--gold); font-size:30px;}
+
+    /* About */
+    .about{
+      padding-top:60px;
+    }
+    .about-wrap{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:24px;
+      align-items:center;
+    }
+    .about-text{
+      background: linear-gradient(180deg, rgba(245,197,24,.08), rgba(0,0,0,0));
+      border: 1px solid rgba(245,197,24,.12);
+      border-radius: var(--radius);
+      padding:22px;
+      box-shadow: var(--shadow);
+    }
+    .about-text h3{
+      margin:0 0 12px;
+      font-family:'Cairo', sans-serif;
+      font-size:26px;
+      font-weight:900;
+    }
+    .about-text p{margin:0; color: rgba(249,249,249,.92); line-height:1.95; font-size:17px;}
+
+    .about-visual{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:12px;
+    }
+    .about-logo{
+      width:300px;
+      height:300px;
+      border-radius:50%;
+      overflow:hidden;
+      border:1px solid rgba(245,197,24,.4);
+      box-shadow: 0 0 0 12px rgba(245,197,24,.08), 0 0 70px rgba(245,197,24,.20);
+      background:#000;
+    }
+    .about-logo img{width:100%; height:100%; object-fit:cover; display:block;}
+    .since-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 16px;
+      border-radius:999px;
+      border:1px solid rgba(245,197,24,.45);
+      background: rgba(245,197,24,.10);
+      color: rgba(245,197,24,.98);
+      font-weight:900;
+      font-family:'Montserrat', sans-serif;
+    }
+    .since-badge::before{
+      content:"";
+      width:9px; height:9px;
+      border-radius:50%;
+      background: var(--gold);
+      box-shadow: 0 0 22px rgba(245,197,24,.35);
+    }
+
+    /* Teachers */
+    .cards-grid{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:18px;
+      margin-top:28px;
+    }
+    .card{
+      background: rgba(26,26,26,.75);
+      border:1px solid rgba(245,197,24,.12);
+      border-radius: var(--radius);
+      overflow:hidden;
+      position:relative;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+      box-shadow: 0 15px 40px rgba(0,0,0,.35);
+    }
+    .card::before{
+      content:"";
+      position:absolute;
+      top:0; left:0; right:0;
+      height:4px;
+      background: var(--gold);
+      opacity:.95;
+    }
+    .card:hover{transform: translateY(-8px); box-shadow: 0 30px 80px rgba(245,197,24,.10), 0 30px 80px rgba(0,0,0,.55); border-color: rgba(245,197,24,.28);} 
+
+    .teacher-inner{
+      padding:20px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      text-align:right;
+    }
+    .teacher-head{display:flex; gap:14px; align-items:center;}
+    .teacher-photo{
+      width:130px; height:130px;
+      border-radius:50%;
+      overflow:hidden;
+      border:2px solid rgba(245,197,24,.4);
+      background:#000;
+      box-shadow: 0 0 40px rgba(245,197,24,.10);
+      flex:0 0 auto;
+    }
+    .teacher-photo img{width:100%; height:100%; object-fit:cover; display:block;}
+
+    .teacher-meta h4{margin:0; font-family:'Cairo', sans-serif; font-weight:900; font-size:20px;}
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:7px 12px;
+      border-radius:999px;
+      background: rgba(245,197,24,.95);
+      color:#111;
+      font-weight:900;
+      font-size:13px;
+      margin-top:8px;
+      border:1px solid rgba(245,197,24,.55);
+      width:fit-content;
+      max-width:100%;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+    .teacher-inner p{margin:0; color: rgba(136,136,136,.95); line-height:1.85; font-size:15px;}
+
+    /* Schedules tabs */
+    .tabs{
+      margin-top:26px;
+      background: rgba(26,26,26,.65);
+      border:1px solid rgba(245,197,24,.12);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .tab-headers{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      padding:14px;
+      border-bottom:1px solid rgba(245,197,24,.12);
+      align-items:center;
+      justify-content:flex-start;
+    }
+    .tab-btn{
+      border:1px solid rgba(245,197,24,.22);
+      background: rgba(13,13,13,.25);
+      color: rgba(249,249,249,.92);
+      padding:10px 12px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:900;
+      font-size:14px;
+      transition: background .2s ease, border-color .2s ease, color .2s ease;
+      position:relative;
+      user-select:none;
+    }
+    .tab-btn[aria-selected="true"]{
+      border-color: rgba(245,197,24,.6);
+      background: rgba(245,197,24,.12);
+      color: var(--gold);
+    }
+    .tab-btn[aria-selected="true"]::after{
+      content:"";
+      position:absolute;
+      left:14px; right:14px; bottom:-11px;
+      height:4px;
+      border-radius:6px;
+      background: var(--gold);
+      box-shadow: 0 0 30px rgba(245,197,24,.25);
+    }
+
+    .tab-body{
+      padding:18px;
+    }
+
+    .schedule-head{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      margin-bottom:14px;
+    }
+    .schedule-head h3{
+      margin:0;
+      font-family:'Cairo', sans-serif;
+      font-size:22px;
+      font-weight:900;
+    }
+    .schedule-head .notice{
+      color: rgba(249,249,249,.9);
+      font-weight:700;
+      background: rgba(245,197,24,.10);
+      border:1px solid rgba(245,197,24,.18);
+      padding:10px 12px;
+      border-radius: var(--radius-sm);
+      line-height:1.7;
+    }
+
+    .schedule-table{
+      width:100%;
+      border-collapse: collapse;
+      overflow:hidden;
+      border-radius: var(--radius-sm);
+      border:1px solid rgba(245,197,24,.14);
+    }
+    .schedule-table th,
+    .schedule-table td{
+      padding:12px 12px;
+      text-align:center;
+      border-bottom:1px solid rgba(245,197,24,.10);
+      font-size:14px;
+      line-height:1.5;
+    }
+    .schedule-table th{
+      background: rgba(245,197,24,.10);
+      color: rgba(249,249,249,.95);
+      font-weight:900;
+    }
+    .schedule-table td{color: rgba(249,249,249,.92);}
+    .schedule-table tr:last-child td{border-bottom:none;}
+
+    .limited{
+      margin-top:14px;
+      padding:12px;
+      border-radius: var(--radius-sm);
+      background: rgba(214,38,56,.10);
+      border:1px solid rgba(214,38,56,.25);
+      color: rgba(249,249,249,.95);
+      font-weight:800;
+      line-height:1.7;
+    }
+
+    /* Why Smart */
+    .features-grid{
+      margin-top:28px;
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:18px;
+    }
+    .feature{
+      background: rgba(26,26,26,.70);
+      border:1px solid rgba(245,197,24,.12);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .feature:hover{transform: translateY(-8px); box-shadow: 0 30px 80px rgba(245,197,24,.10), 0 30px 80px rgba(0,0,0,.55);} 
+    .feature::after{
+      content:"";
+      position:absolute;
+      top:-60px; left:-60px;
+      width:140px; height:140px;
+      border-radius:50%;
+      background: rgba(245,197,24,.10);
+      box-shadow: 0 0 60px rgba(245,197,24,.10);
+      pointer-events:none;
+    }
+    .feature-top{display:flex; align-items:flex-start; gap:12px;}
+    .feature-icon{
+      width:48px; height:48px;
+      border-radius:14px;
+      background: rgba(245,197,24,.12);
+      border:1px solid rgba(245,197,24,.25);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color: var(--gold);
+      flex:0 0 auto;
+      box-shadow: 0 0 40px rgba(245,197,24,.10);
+    }
+    .feature-icon svg{width:22px; height:22px;}
+    .feature h4{margin:0; font-family:'Cairo', sans-serif; font-weight:900; font-size:20px;}
+    .feature p{margin:10px 0 0; color: rgba(136,136,136,.95); line-height:1.85; font-size:15px;}
+
+    /* Contact */
+    .contact-wrap{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:18px;
+      margin-top:26px;
+      align-items:stretch;
+    }
+    .contact-card{
+      background: rgba(26,26,26,.70);
+      border:1px solid rgba(245,197,24,.12);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .map{
+      min-height: 320px;
+      background: rgba(13,13,13,.35);
+      position:relative;
+    }
+    .map iframe{width:100%; height:100%; border:0; display:block; filter: contrast(1.05) saturate(1.1) grayscale(.1);}
+    .contact-info{padding:20px; text-align:right;}
+    .contact-info h3{margin:0; font-family:'Cairo', sans-serif; font-size:24px; font-weight:900;}
+    .contact-info .block{margin-top:12px; display:flex; flex-direction:column; gap:10px;}
+    .line{
+      background: rgba(13,13,13,.25);
+      border:1px solid rgba(245,197,24,.12);
+      border-radius: var(--radius-sm);
+      padding:12px;
+      color: rgba(249,249,249,.95);
+      line-height:1.85;
+      font-weight:700;
+    }
+    .label{display:block; color: rgba(245,197,24,.98); font-weight:900; margin-bottom:5px;}
+
+    .whats-btn{
+      margin-top:16px;
+      width:100%;
+      background: var(--gold);
+      color:#111;
+      border:1px solid rgba(245,197,24,.45);
+      border-radius: 14px;
+      padding:14px 16px;
+      font-weight:900;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      box-shadow: 0 18px 50px rgba(245,197,24,.18);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .whats-btn:hover{transform: translateY(-1px); box-shadow: 0 22px 65px rgba(245,197,24,.24);}
+    .whats-btn svg{width:20px; height:20px;}
+
+    /* Social strip */
+    .social-strip{
+      background: #111111;
+      padding:34px 0;
+      border-top:1px solid rgba(245,197,24,.12);
+      border-bottom:1px solid rgba(245,197,24,.12);
+    }
+    .social-grid{
+      display:flex;
+      gap:18px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    .social{
+      width:150px;
+      text-align:center;
+      padding:10px 8px;
+      border-radius: 18px;
+      border:1px solid transparent;
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .social:hover{transform: translateY(-6px); border-color: rgba(245,197,24,.25);} 
+    .social a{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:10px;
+    }
+    .social svg{
+      width:40px; height:40px;
+      color:#fff;
+      transition: color .3s ease, transform .3s ease;
+      filter: drop-shadow(0 0 10px rgba(0,0,0,.25));
+    }
+    .social span{
+      display:block;
+      color:#fff;
+      font-weight:900;
+      font-size:13px;
+      transition: color .3s ease;
+    }
+    .social:hover svg{color: var(--gold); transform: scale(1.2);}
+    .social:hover span{color: var(--gold);}
+
+    /* Footer */
+    footer{
+      padding:40px 0 54px;
+      background: var(--black);
+      border-top:1px solid rgba(245,197,24,.18);
+      text-align:center;
+    }
+    .footer-divider{
+      height:2px;
+      background: linear-gradient(90deg, transparent, rgba(245,197,24,.75), transparent);
+      margin:0 auto 22px;
+      width:min(640px, 85%);
+    }
+    .footer-logo{
+      width:80px; height:80px;
+      border-radius:50%;
+      overflow:hidden;
+      border:2px solid rgba(245,197,24,.45);
+      box-shadow: 0 0 50px rgba(245,197,24,.18);
+      margin:0 auto 12px;
+      background:#000;
+    }
+    .footer-logo img{width:100%; height:100%; object-fit:cover; display:block;}
+    .footer h3{margin:0; font-family:'Cairo', sans-serif; font-size:20px; font-weight:900;}
+    .footer .en{margin-top:6px; color: rgba(249,249,249,.9); font-weight:800; font-family:'Montserrat', sans-serif;}
+    .footer .meta{margin-top:8px; color: var(--muted); font-weight:700;}
+    .copyright{margin-top:10px; color: rgba(136,136,136,.95); font-weight:700; font-size:13px;}
+
+    /* Floating WhatsApp */
+    .fab{
+      position:fixed;
+      left:16px;
+      bottom:16px;
+      width:60px; height:60px;
+      border-radius:50%;
+      background: #25D366;
+      box-shadow: 0 18px 50px rgba(37,211,102,.28);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:2000;
+      transition: transform .2s ease;
+      animation: whatsappPulse 2.2s ease-in-out infinite;
+      border: 2px solid rgba(255,255,255,.18);
+    }
+    .fab:hover{transform: translateY(-2px);} 
+    @keyframes whatsappPulse{
+      0%,100%{box-shadow: 0 18px 50px rgba(37,211,102,.28), 0 0 0 0 rgba(37,211,102,.35);}
+      50%{box-shadow: 0 18px 50px rgba(37,211,102,.35), 0 0 0 12px rgba(37,211,102,.12);} 
+    }
+    .fab svg{width:30px; height:30px; color:#fff;}
+
+    /* Responsive */
+    @media (max-width: 1024px){
+      .hero-title{font-size:38px;}
+      .about-wrap{grid-template-columns: 1fr;}
+      .about-visual{order:-1;}
+      .about-logo{width:260px; height:260px;}
+      .contact-wrap{grid-template-columns: 1fr;}
+      .cards-grid{grid-template-columns: 1fr;}
+      .features-grid{grid-template-columns: 1fr;}
+      .stats-grid{grid-template-columns: repeat(2, 1fr);}
+      .stat:not(:last-child)::after{display:none;}
+      .stat:nth-child(odd)::after{
+        content:"";
+        position:absolute;
+        left:0; top:25px; bottom:25px;
+        width:1px;
+        background: rgba(245,197,24,.35);
+      }
+    }
+
+    @media (max-width: 768px){
+      nav .links{display:none;}
+      .hamburger{display:flex;}
+      .mobile-panel{display:none;}
+      .hero-title{font-size:32px;}
+      .stats-grid{grid-template-columns: 1fr 1fr;}
+      .stat:nth-child(odd)::after{display:none;}
+      .stat:nth-child(1)::after{display:block; left:0;}
+      .stat:not(:last-child)::after{display:none;}
+      .tab-headers{justify-content:center;}
+      .hero-sub{font-size:16px;}
+      section{padding:58px 0;}
+    }
+
+    @media (max-width: 480px){
+      .hero-badge{width:96px; height:96px;}
+      .hero-title{font-size:28px;}
+      .hero-title .small{font-size:19px;}
+      .stats-grid{grid-template-columns: 1fr;}
+      .stat:not(:last-child)::after{display:none;}
+      .contact-info{padding:16px;}
+      .tab-btn{font-size:13px;}
+      .pill{white-space:normal;}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      *{animation:none !important; transition:none !important; scroll-behavior:auto !important;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="container">
+        <div class="nav">
+          <div class="brand" aria-label="Smart Ibn Khaldoun Educational Center">
+            <div class="brand-badge">
+              <img alt="Logo" src="https://i.ibb.co/mrCYrFLx/FB-IMG-1781411595179.jpg" loading="eager">
+            </div>
+            <div class="brand-text">
+              <div class="top">سنتر سمارت ابن خلدون</div>
+              <div class="sub">منصورة • مراجعات الحسم 2026</div>
+            </div>
+          </div>
+
+          <nav aria-label="روابط التصفح">
+            <div class="links">
+              <a class="nav-link" href="#about">الرئيسية</a>
+              <a class="nav-link" href="#teachers">المدرسين</a>
+              <a class="nav-link" href="#schedules">المواعيد</a>
+              <a class="nav-link" href="#contact">تواصل معنا</a>
+            </div>
+          </nav>
+
+          <a class="cta" href="https://wa.me/201024577818" target="_blank" rel="noopener noreferrer">احجز مكانك</a>
+
+          <button class="hamburger" id="hamburger" aria-label="فتح القائمة" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="mobile-panel" id="mobilePanel">
+          <div class="mobile-links" role="menu" aria-label="القائمة">
+            <a class="nav-link" href="#about" role="menuitem">الرئيسية</a>
+            <a class="nav-link" href="#teachers" role="menuitem">المدرسين</a>
+            <a class="nav-link" href="#schedules" role="menuitem">المواعيد</a>
+            <a class="nav-link" href="#contact" role="menuitem">تواصل معنا</a>
+            <a class="cta" href="https://wa.me/201024577818" target="_blank" rel="noopener noreferrer">احجز مكانك</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="grid" aria-hidden="true"></div>
+      <div class="particles" aria-hidden="true" id="particles"></div>
+
+      <div class="container hero-content">
+        <div class="hero-inner">
+          <div class="hero-badge" role="img" aria-label="شعار سنتر سمارت">
+            <img alt="سنتر سمارت ابن خلدون" src="https://i.ibb.co/mrCYrFLx/FB-IMG-1781411595179.jpg" loading="eager">
+          </div>
+
+          <div class="hero-tagline">بيتك التاني</div>
+          <h1 class="hero-title">
+            <span class="small">Your Second Home</span>
+            سنتر سمارت ابن خلدون — المنصورة
+          </h1>
+
+          <p class="hero-sub">
+            <strong>مراجعات الحسم 2026</strong> | أفضل أساتذة الثانوية العامة
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/201024577818" target="_blank" rel="noopener noreferrer">
+              احجز مكانك الآن
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;">
+                <path d="M5 12h14" />
+                <path d="M12 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a class="btn btn-secondary" href="#about">
+              تعرف علينا أكتر
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;">
+                <path d="M12 5v14" />
+                <path d="M5 12l7 7 7-7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <a class="arrow-down" href="#stats" aria-label="انتقل للأسفل">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 16.5 4.5 9l1.41-1.41L12 13.67l6.09-6.08L19.5 9z"/>
+        </svg>
+      </a>
+    </section>
+
+    <!-- Stats -->
+    <section id="stats" class="stats">
+      <div class="stats-strip">
+        <div class="container">
+          <div class="stats-grid" role="list" aria-label="إحصائيات">
+            <div class="stat reveal" role="listitem">
+              <div class="label">سنة خبرة</div>
+              <div class="value" data-count="10">0</div>
+            </div>
+            <div class="stat reveal" role="listitem">
+              <div class="label">أستاذ متخصص</div>
+              <div class="value" data-count="5">0</div>
+            </div>
+            <div class="stat reveal" role="listitem">
+              <div class="label">طالب ناجح</div>
+              <div class="value" data-count="5000">0</div>
+            </div>
+            <div class="stat reveal" role="listitem">
+              <div class="label">مادة دراسية</div>
+              <div class="value" data-count="10">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about">
+      <div class="container">
+        <h2 class="section-title reveal">من نحن؟</h2>
+        <p class="section-sub reveal">تجربة تعليمية احترافية — فهم + تطبيق + نتيجة.</p>
+
+        <div class="about-wrap">
+          <div class="about-text reveal">
+            <h3>سنتر سمارت ابن خلدون مش مجرد سنتر تعليمي — ده بيتك التاني من 2015.</h3>
+            <p>
+              بنقدم لطلاب الثانوية العامة في المنصورة
+              بيئة تعليمية احترافية مع أفضل الأساتذة المتخصصين،
+              بأسلوب عصري يجمع بين الفهم والتطبيق والنتيجة.
+              <br><br>
+              هدفنا مش بس إنك تنجح — هدفنا إنك تتفوق.
+            </p>
+          </div>
+
+          <div class="about-visual reveal">
+            <div class="about-logo">
+              <img alt="شعار سنتر سمارت" src="https://i.ibb.co/mrCYrFLx/FB-IMG-1781411595179.jpg" loading="lazy">
+            </div>
+            <div class="since-badge">Since 2015</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teachers -->
+    <section id="teachers">
+      <div class="container">
+        <h2 class="section-title reveal">نخبة من أفضل الأساتذة</h2>
+        <p class="section-sub reveal">كفاءة في التخصص + طريقة شرح بتعمل فرق — مش وقت تجريب.</p>
+
+        <div class="cards-grid">
+          <article class="card reveal">
+            <div class="teacher-inner">
+              <div class="teacher-head">
+                <div class="teacher-photo">
+                  <img alt="أ. هشام أشرف" src="https://i.ibb.co/ns282mBQ/FB-IMG-1781411117039.jpg" loading="lazy">
+                </div>
+                <div class="teacher-meta">
+                  <h4>أ. هشام أشرف</h4>
+                  <div class="pill">التاريخ والجغرافيا</div>
+                </div>
+              </div>
+              <p>مراجعات حسم ليالي الامتحان — أسلوب مبسط وتدريب عملي على شكل الامتحان الحقيقي</p>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="teacher-inner">
+              <div class="teacher-head">
+                <div class="teacher-photo">
+                  <img alt="أ. محمود جمال" src="https://i.ibb.co/nNGrkqM4/FB-IMG-1781411362017.jpg" loading="lazy">
+                </div>
+                <div class="teacher-meta">
+                  <h4>أ. محمود جمال</h4>
+                  <div class="pill">الرياضيات — علمي رياضة</div>
+                </div>
+              </div>
+              <p>الضربة الأخيرة للثانوية — تجميع كامل للأفكار والتريكات بأسلوب النماذج الشاملة</p>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="teacher-inner">
+              <div class="teacher-head">
+                <div class="teacher-photo">
+                  <img alt="أ. محمود جمال" src="https://i.ibb.co/Kjhtsznw/FB-IMG-1781411392267.jpg" loading="lazy">
+                </div>
+                <div class="teacher-meta">
+                  <h4>أ. محمود جمال</h4>
+                  <div class="pill">الرياضيات — أدبي</div>
+                </div>
+              </div>
+              <p>المفاجأة المنتظرة لطلاب الأدبي — حل تفصيلي للأبواب والنموذج الشامل الأخير</p>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="teacher-inner">
+              <div class="teacher-head">
+                <div class="teacher-photo">
+                  <img alt="م/باسم فتوح" src="https://i.ibb.co/PvYtMrZm/FB-IMG-1781411433723.jpg" loading="lazy">
+                </div>
+                <div class="teacher-meta">
+                  <h4>م/باسم فتوح</h4>
+                  <div class="pill">التربية الوطنية</div>
+                </div>
+              </div>
+              <p>مراجعة شاملة لأهم الأفكار والأسئلة المتوقعة مع استعداد كامل لليلة الامتحان</p>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="teacher-inner">
+              <div class="teacher-head">
+                <div class="teacher-photo">
+                  <img alt="م/أيمن أمجد" src="https://i.ibb.co/WpfVcdzf/FB-IMG-1781411453442.jpg" loading="lazy">
+                </div>
+                <div class="teacher-meta">
+                  <h4>م/أيمن أمجد</h4>
+                  <div class="pill">التربية الوطنية</div>
+                </div>
+              </div>
+              <p>تدريب عملي على شكل الامتحان بطريقة سهلة ومبسطة — استعداد تام من أول وهلة</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Schedules -->
+    <section id="schedules">
+      <div class="container">
+        <h2 class="section-title reveal">مواعيد المراجعات — الحسم 2026</h2>
+        <p class="section-sub reveal">اختار الميعاد اللي يناسبك — الوقت بيجري.</p>
+
+        <div class="tabs reveal" id="scheduleTabs">
+          <div class="tab-headers" role="tablist" aria-label="جداول الأساتذة">
+            <button class="tab-btn" role="tab" aria-selected="true" aria-controls="tab1" id="tabBtn1" data-tab="1">أ. هشام أشرف</button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab2" id="tabBtn2" data-tab="2">أ. محمود جمال</button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab3" id="tabBtn3" data-tab="3">أ. محمود جمال (أدبي)</button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab4" id="tabBtn4" data-tab="4">م/باسم فتوح</button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab5" id="tabBtn5" data-tab="5">م/أيمن أمجد</button>
+          </div>
+
+          <div class="tab-body" role="tabpanel" id="tab1">
+            <div class="schedule-head">
+              <h3>أ. هشام أشرف — تاريخ وجغرافيا</h3>
+              <div class="notice">⚡ ليالي امتحان الوطنية | مراجعات الحسم 2026</div>
+            </div>
+
+            <table class="schedule-table" aria-label="جدول أ. هشام أشرف">
+              <thead>
+                <tr>
+                  <th>اليوم</th>
+                  <th>التاريخ</th>
+                  <th>الساعة</th>
+                  <th>المكان</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>الثلاثاء</td><td>16/6</td><td>4:00 م و 6:00 م</td><td>سنتر سمارت</td></tr>
+                <tr><td>الأربعاء</td><td>17/6</td><td>4:00 م و 6:00 م</td><td>سنتر سمارت</td></tr>
+                <tr><td>الخميس</td><td>18/6</td><td>4:00 م و 6:00 م</td><td>سنتر سمارت</td></tr>
+              </tbody>
+            </table>
+
+            <div class="limited">⚠️ الأماكن محدودة — للحجز: 01024577818</div>
+          </div>
+
+          <div class="tab-body" role="tabpanel" id="tab2" hidden>
+            <div class="schedule-head">
+              <h3>أ. محمود جمال — رياضيات علمي</h3>
+              <div class="notice">🥊 الضربة الأخيرة | كل طالب يحضر 3 حصص أسبوعياً — يختار ميعاد واحد</div>
+            </div>
+
+            <table class="schedule-table" aria-label="جدول أ. محمود جمال علمي">
+              <thead>
+                <tr>
+                  <th>اليوم</th>
+                  <th>الساعة</th>
+                  <th>المكان</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>السبت</td><td>10:00 ص</td><td>سنتر برافو</td></tr>
+                <tr><td>الأحد</td><td>12:00 م</td><td>سنتر سمارت</td></tr>
+                <tr><td>الاثنين</td><td>12:00 م</td><td>سنتر سمارت</td></tr>
+                <tr><td>الثلاثاء</td><td>12:00 م</td><td>سنتر برافو</td></tr>
+                <tr><td>الأربعاء</td><td>12:00 م</td><td>سنتر سمارت</td></tr>
+                <tr><td>الخميس</td><td>12:00 م</td><td>سنتر برافو</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="tab-body" role="tabpanel" id="tab3" hidden>
+            <div class="schedule-head">
+              <h3>أ. محمود جمال — رياضيات أدبي</h3>
+              <div class="notice">🥊 الضربة الأخيرة — المفاجأة المنتظرة لطلاب الأدبي</div>
+            </div>
+
+            <table class="schedule-table" aria-label="جدول أ. محمود جمال أدبي">
+              <thead>
+                <tr>
+                  <th>اليوم</th>
+                  <th>التاريخ</th>
+                  <th>الساعة</th>
+                  <th>المحتوى</th>
+                  <th>المكان</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>السبت</td><td>13/6</td><td>12:00</td><td>الباب الأول والثاني والثالث</td><td>طلخا</td></tr>
+                <tr><td>السبت</td><td>13/6</td><td>02:00</td><td>الباب الأول والثاني والثالث</td><td>توتال</td></tr>
+                <tr><td>السبت</td><td>13/6</td><td>04:00</td><td>الباب الأول والثاني والثالث</td><td>سمارت</td></tr>
+
+                <tr><td>الاثنين</td><td>15/6</td><td>02:00</td><td>الباب الرابع والخامس</td><td>طلخا</td></tr>
+                <tr><td>الاثنين</td><td>15/6</td><td>04:00</td><td>الباب الرابع والخامس</td><td>توتال</td></tr>
+                <tr><td>الاثنين</td><td>15/6</td><td>06:00</td><td>الباب الرابع والخامس</td><td>سمارت</td></tr>
+
+                <tr><td>الأربعاء</td><td>17/6</td><td>02:00</td><td>النموذج الشامل الأخير</td><td>طلخا</td></tr>
+                <tr><td>الأربعاء</td><td>17/6</td><td>04:00</td><td>النموذج الشامل الأخير</td><td>توتال</td></tr>
+                <tr><td>الأربعاء</td><td>17/6</td><td>06:00</td><td>النموذج الشامل الأخير</td><td>سمارت</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="tab-body" role="tabpanel" id="tab4" hidden>
+            <div class="schedule-head">
+              <h3>م/باسم فتوح — تربية وطنية</h3>
+            </div>
+
+            <table class="schedule-table" aria-label="جدول م/باسم فتوح">
+              <thead>
+                <tr>
+                  <th>الأيام</th>
+                  <th>الساعة</th>
+                  <th>المكان</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>خميس — جمعة — سبت</td><td>5:00 م</td><td>سنتر سمارت</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="tab-body" role="tabpanel" id="tab5" hidden>
+            <div class="schedule-head">
+              <h3>م/أيمن أمجد — تربية وطنية</h3>
+            </div>
+
+            <table class="schedule-table" aria-label="جدول م/أيمن أمجد">
+              <thead>
+                <tr>
+                  <th>الأيام</th>
+                  <th>الساعة</th>
+                  <th>المكان</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>خميس — جمعة — سبت</td><td>3:30 م</td><td>سنتر سمارت</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Smart -->
+    <section>
+      <div class="container">
+        <h2 class="section-title reveal">✨ Why Smart?</h2>
+        <p class="section-sub reveal">مش وعد — ده نظام، وشغل محترم، ونتائج.</p>
+
+        <div class="features-grid">
+          <div class="feature reveal">
+            <div class="feature-top">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2a7 7 0 0 0-4 12.74V22l4-2 4 2v-7.26A7 7 0 0 0 12 2Zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10Z"/>
+                </svg>
+              </div>
+              <div>
+                <h4>خبرة أكتر من 10 سنين</h4>
+                <p>من 2015 وإحنا بنصنع النجاح في المنصورة</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="feature reveal">
+            <div class="feature-top">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3ZM8 11c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3Zm0 2c-2.33 0-7 1.17-7 3.5V20h14v-3.5C15 14.17 10.33 13 8 13Zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V20h6v-3.5c0-2.33-4.67-3.5-7-3.5Z"/>
+                </svg>
+              </div>
+              <div>
+                <h4>أفضل الأساتذة</h4>
+                <p>نخبة من المتخصصين في كل مادة دراسية</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="feature reveal">
+            <div class="feature-top">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M4 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 4h10V5H6v2Zm0 4h10v-2H6v2Zm0 4h7v-2H6v2Z"/>
+                </svg>
+              </div>
+              <div>
+                <h4>منهج منظم وواضح</h4>
+                <p>من أول الفهم لحد النموذج الشامل الأخير</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="feature reveal">
+            <div class="feature-top">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M17 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm-5 16a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3ZM12 12H7V7h5v5Z"/>
+                </svg>
+              </div>
+              <div>
+                <h4>نتائج حقيقية</h4>
+                <p>آلاف الطلاب حققوا أهدافهم معانا</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title reveal">📞 تواصل واحجز دلوقتي</h2>
+        <p class="section-sub reveal">ابعتلنا على واتساب وحدد ميعادك — الأماكن محدودة.</p>
+
+        <div class="contact-wrap">
+          <div class="contact-card map reveal" aria-label="خريطة المكان">
+            <iframe
+              title="موقع سنتر سمارت" 
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Toril%20Mansoura%20Egypt&output=embed">
+            </iframe>
+          </div>
+
+          <div class="contact-card contact-info reveal">
+            <h3>احجز مكانك دلوقتي</h3>
+            <div class="block">
+              <div class="line">
+                <span class="label">📍 العنوان:</span>
+                توريل — شارع نادي الشرطة<br>
+                إمام حديقة الحيوان أسفل سوبر ماركت الأمل<br>
+                المنصورة، مصر
+              </div>
+
+              <div class="line">
+                <span class="label">📞 اتصل بنا:</span>
+                01024577818+
+              </div>
+
+              <div class="line">
+                <span class="label">💬 واتساب:</span>
+                <a href="https://wa.me/201024577818" target="_blank" rel="noopener noreferrer" style="color: var(--gold); font-weight:900;">https://wa.me/201024577818</a>
+              </div>
+            </div>
+
+            <a class="whats-btn" href="https://wa.me/201024577818" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+              </svg>
+              ابعتلنا رسالة على واتساب الآن
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social -->
+    <section class="social-strip" id="social">
+      <div class="container">
+        <div class="social-grid" aria-label="روابط السوشيال ميديا">
+          <div class="social reveal">
+            <a href="https://www.facebook.com/share/1CdyA6Xqmx/" target="_blank" rel="noopener noreferrer">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+              <span>فيسبوك</span>
+            </a>
+          </div>
+
+          <div class="social reveal">
+            <a href="https://www.instagram.com/center_smart_ibn_khaldoun" target="_blank" rel="noopener noreferrer">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+              <span>انستجرام</span>
+            </a>
+          </div>
+
+          <div class="social reveal">
+            <a href="https://www.tiktok.com/@smart20155" target="_blank" rel="noopener noreferrer">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/>
+              </svg>
+              <span>تيك توك</span>
+            </a>
+          </div>
+
+          <div class="social reveal">
+            <a href="https://wa.me/201024577818" target="_blank" rel="noopener noreferrer">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+              </svg>
+              <span>واتساب</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-divider"></div>
+        <div class="footer-logo">
+          <img alt="شعار سنتر سمارت" src="https://i.ibb.co/mrCYrFLx/FB-IMG-1781411595179.jpg" loading="lazy">
+        </div>
+        <h3>سنتر سمارت ابن خلدون</h3>
+        <div class="en">Smart Ibn Khaldoun Educational Center</div>
+        <div class="meta">Since 2015 | المنصورة، مصر</div>
+        <div class="copyright">© 2026 Smart Ibn Khaldoun. All Rights Reserved.</div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Floating WhatsApp -->
+  <a class="fab" href="https://wa.me/201024577818" target="_blank" rel="noopener noreferrer" aria-label="واتساب">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <script>
+    // Mobile menu
+    const hamburger = document.getElementById('hamburger');
+    const mobilePanel = document.getElementById('mobilePanel');
+    if (hamburger && mobilePanel) {
+      hamburger.addEventListener('click', () => {
+        const isOpen = mobilePanel.classList.toggle('open');
+        hamburger.setAttribute('aria-expanded', String(isOpen));
+      });
+      document.querySelectorAll('.mobile-panel .nav-link, .mobile-panel .cta').forEach(el => {
+        el.addEventListener('click', () => {
+          mobilePanel.classList.remove('open');
+          hamburger.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    // Particles in hero
+    const particlesEl = document.getElementById('particles');
+    if (particlesEl) {
+      const count = 14;
+      for (let i = 0; i < count; i++) {
+        const d = document.createElement('div');
+        d.className = 'dot';
+        const left = Math.random() * 100;
+        const top = Math.random() * 70;
+        const size = 4 + Math.random() * 6;
+        const delay = Math.random() * 2.8;
+        const dur = 4.5 + Math.random() * 4;
+        d.style.left = left + '%';
+        d.style.top = top + '%';
+        d.style.width = size + 'px';
+        d.style.height = size + 'px';
+        d.style.animationDelay = delay + 's';
+        d.style.animationDuration = dur + 's';
+        particlesEl.appendChild(d);
+      }
+    }
+
+    // Reveal on scroll
+    const revealEls = Array.from(document.querySelectorAll('.reveal'));
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          io.unobserve(e.target);
+        }
+      }
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+
+    // Count-up on stats
+    const countEls = Array.from(document.querySelectorAll('[data-count]'));
+    const countIO = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = Number(el.getAttribute('data-count')) || 0;
+        const duration = 1200;
+        const start = performance.now();
+        const from = 0;
+
+        const fmt = (n) => {
+          // Keep + and thousands formatting for Arabic UX
+          const withSep = n >= 1000 ? Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') : String(Math.round(n));
+          return withSep;
+        };
+
+        function step(now) {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const val = from + (target - from) * eased;
+          el.textContent = fmt(val);
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+        countIO.unobserve(el);
+      });
+    }, { threshold: 0.35 });
+    countEls.forEach(el => countIO.observe(el));
+
+    // Tabs for schedules
+    const tabRoot = document.getElementById('scheduleTabs');
+    if (tabRoot) {
+      const btns = Array.from(tabRoot.querySelectorAll('.tab-btn'));
+      const panels = Array.from(tabRoot.querySelectorAll('.tab-body'));
+
+      function setTab(index) {
+        btns.forEach((b) => {
+          const selected = b.getAttribute('data-tab') === String(index);
+          b.setAttribute('aria-selected', selected ? 'true' : 'false');
+        });
+        panels.forEach(p => {
+          const id = p.getAttribute('id');
+          const num = id ? id.replace('tab', '') : '';
+          const show = num === String(index);
+          p.hidden = !show;
+        });
+      }
+
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = btn.getAttribute('data-tab');
+          setTab(idx);
+        });
+      });
+
+      // Ensure first tab is visible correctly
+      setTab(1);
+    }
+
+    // Close mobile menu on ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobilePanel) {
+        mobilePanel.classList.remove('open');
+        if (hamburger) hamburger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  </script>
+</body>
+</html>
+
